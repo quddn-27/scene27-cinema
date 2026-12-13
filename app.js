@@ -127,7 +127,9 @@ $(function () {
   $(document).on('click','.book-movie',function(){openBooking(Number($(this).attr('data-id')));});
   $('.open-booking').on('click',()=>openBooking());
   function setStep(step){$('.steps li').removeClass('current').removeAttr('aria-current');$('.steps li[data-step="'+step+'"]').addClass('current').attr('aria-current','step');}
+  function resetDialogScroll() { requestAnimationFrame(() => { document.getElementById('booking-dialog').scrollTop = 0; }); }
   function renderSchedule() {
+    resetDialogScroll();
     setStep(1); const body=$('#booking-body').empty();
     const movieSelect=$('<select id="booking-movie" class="form-select">'); movies.forEach(m=>movieSelect.append($text('option',m.title+' · '+m.genre+' · '+m.runtime+'분').val(m.id))); movieSelect.val(booking.movieId);
     body.append($text('label','보고 싶은 영화','field-label').attr('for','booking-movie'),movieSelect,$text('span','상영 날짜','field-label'));
@@ -151,6 +153,7 @@ $(function () {
     records.filter(sessionMatches).forEach(r=>occupied.push(...r.seats));return new Set(occupied);
   }
   function renderSeats() {
+    resetDialogScroll();
     const records=readBookings(); if(records===null){errorBox('저장된 내역을 읽을 수 없어 예매를 진행할 수 없습니다. 브라우저 저장 공간을 확인해 주세요.');return;}
     setStep(2);const m=movies.find(m=>m.id===booking.movieId);const occupied=occupiedSeats(records);
     booking.seats=booking.seats.filter(s=>!occupied.has(s));const body=$('#booking-body').empty();
@@ -180,7 +183,7 @@ $(function () {
     [['상영 일시',dateLabel(record.date)+' '+record.time],['상영관',record.theater],['인원 · 좌석',record.seats.length+'명 · '+record.seats.join(', ')],['예매 금액',won(record.total)]].forEach(([k,v])=>dl.append($text('dt',k),$text('dd',v)));
     return card.append(dl,$('<div class="ticket-id">').append($text('span','SCENE 27 · DEMO TICKET'),$text('span',record.id)));
   }
-  function renderSuccess(record){setStep(3);$('#booking-body').empty().append($('<div class="success">').append($text('div','✓','success-mark'),$text('h3','당신의 자리가 준비됐어요'),$text('p','예매 내역에서 티켓을 다시 확인할 수 있습니다.'),ticket(record),$text('button','나의 예매 보기','button primary show-history'),$text('p','체험용 예매로 실제 결제 및 예약은 발생하지 않습니다.')));}
+  function renderSuccess(record){resetDialogScroll();setStep(3);$('#booking-body').empty().append($('<div class="success">').append($text('div','✓','success-mark'),$text('h3','당신의 자리가 준비됐어요'),$text('p','예매 내역에서 티켓을 다시 확인할 수 있습니다.'),ticket(record),$text('button','나의 예매 보기','button primary show-history'),$text('p','체험용 예매로 실제 결제 및 예약은 발생하지 않습니다.')));}
   function renderHistory(){
     const records=readBookings();const body=$('#history-body').empty();
     if(records===null){body.append($('<div class="empty-state">').append($text('h2','예매 내역을 읽지 못했어요'),$text('p','브라우저 저장 공간 설정을 확인해 주세요.')));return;}

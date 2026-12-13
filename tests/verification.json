@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "checks": [
+    "8 movies",
+    "genre filter",
+    "search no results and reset",
+    "director search",
+    "rating sort",
+    "movie detail",
+    "seat count validation",
+    "2-person booking total",
+    "localStorage reload",
+    "duplicate seat prevention",
+    "cancel confirm and keep",
+    "XSS input text",
+    "390px responsive overflow",
+    "mobile seat layout",
+    "request failure and retry",
+    "no browser errors"
+  ]
+}

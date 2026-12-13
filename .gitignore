@@ -2,3 +2,5 @@
 이거다 제발/
 node_modules/
 .openai/
+tests/artifacts/
+report/
