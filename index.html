@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SCENE 27 — 취향으로 찾는 영화, 나만의 한 자리. 영화 탐색과 좌석 예매를 경험하는 영화관.">
+<title>SCENE 27 | 오늘의 장면을 예매하세요</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/swiper-bundle.min.css"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/jquery-3.7.1.min.js"></script><script defer src="vendor/swiper-bundle.min.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<!-- ChatGPT Codex 활용: 기획 초안, HTML/CSS/JS 구현, 테스트 자동화, 문서 작성. 실제 검증 내용은 README에 기록. -->
+<a class="skip" href="#movies">영화 목록으로 건너뛰기</a>
+<header class="header"><a class="logo" href="index.html" aria-label="SCENE 27 홈">SCENE<span>27</span><i></i></a><nav aria-label="주 메뉴"><a class="nav-current" href="#movies">영화</a><button class="open-booking">빠른 예매</button><button id="my-bookings">나의 예매 <span id="booking-count">0</span></button></nav><span class="header-caption">YOUR NEXT SCENE</span></header>
+<main>
+<section class="hero" aria-label="추천 영화"><div class="swiper hero-swiper"><div class="swiper-wrapper" id="hero-slides"></div><div class="hero-controls"><span>SCENE SELECT</span><div class="swiper-pagination"></div><button class="hero-prev" aria-label="이전 추천 영화">‹</button><button class="hero-next" aria-label="다음 추천 영화">›</button><button id="autoplay" aria-label="추천 영화 자동 재생 일시 정지">Ⅱ</button></div></div></section>
+<div class="intro-strip"><span><i class="spark">✦</i> 취향을 발견하고, 한 장면에 머물다.</span><a href="#movies">오늘의 영화 살펴보기 <span>↓</span></a></div>
+<section id="movies" class="movies section-wrap"><div class="section-heading"><div><p class="eyebrow">NOW SHOWING</p><h1>지금, 스크린에서</h1></div><p>당신의 다음 장면은 어떤 영화인가요?</p></div>
+<div class="toolbar"><div class="genre-tabs" role="group" aria-label="영화 장르"><button class="active" data-genre="전체" aria-pressed="true">전체</button><button data-genre="SF" aria-pressed="false">SF</button><button data-genre="드라마" aria-pressed="false">드라마</button><button data-genre="스릴러" aria-pressed="false">스릴러</button><button data-genre="애니메이션" aria-pressed="false">애니메이션</button></div><form id="search-form" role="search"><label class="sr-only" for="search">영화 제목 또는 감독 검색</label><input id="search" type="search" placeholder="제목, 감독으로 검색" maxlength="80"><button aria-label="검색" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></form></div>
+<div class="list-meta"><span id="result-count" role="status">영화를 불러오는 중입니다.</span><label>정렬 <select id="sort"><option value="rank">추천순</option><option value="rating">평점순</option><option value="title">제목순</option><option value="runtime">상영시간순</option></select></label></div>
+<div id="catalog-state" class="empty-state" role="status"><div class="loader"></div><h2>상영작을 불러오고 있어요</h2><p>잠시 후 영화 목록이 나타납니다.</p></div><div class="movie-grid" id="movie-grid"></div>
+</section>
+<section class="experience section-wrap"><div><p class="eyebrow">A BETTER MOVIE NIGHT</p><h2>영화가 시작되기 전부터,<br>좋은 경험이 되도록.</h2></div><div class="experience-item"><span class="experience-icon">◉</span><h3>한눈에 보는 좌석</h3><p>스크린과의 거리를 살펴보고<br>가장 편안한 자리를 고르세요.</p></div><div class="experience-item"><span class="experience-icon">▤</span><h3>내 손 안의 티켓</h3><p>예매 내역을 브라우저에 보관해<br>언제든 다시 확인하세요.</p></div></section>
+</main>
+<footer class="footer section-wrap"><div><a class="logo" href="index.html">SCENE<span>27</span><i></i></a><p>당신의 하루에, 영화 한 편.</p></div><p>프론트엔드 웹개발 프로젝트 · 202312009<br>가상 영화와 상영 일정으로 운영하는 예매 체험 사이트입니다.<br>실제 결제 및 극장 예약은 발생하지 않습니다.</p><span>© 2026 SCENE 27</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">MOVIE DETAILS</span><button class="close-dialog icon-button" aria-label="상세 정보 닫기">×</button></div><div id="detail-body"></div></dialog>
+<dialog id="booking-dialog" aria-labelledby="booking-title"><div class="dialog-top"><div><p class="eyebrow">YOUR NEXT SCENE</p><h2 id="booking-title">영화 예매</h2></div><button class="close-dialog icon-button" aria-label="예매 창 닫기">×</button></div><ol class="steps"><li class="current" data-step="1">01 영화 · 시간</li><li data-step="2">02 인원 · 좌석</li><li data-step="3">03 예매 완료</li></ol><div id="booking-body"></div></dialog>
+<dialog id="history-dialog" aria-labelledby="history-title"><div class="dialog-top"><div><p class="eyebrow">MY TICKETS</p><h2 id="history-title">나의 예매</h2></div><button class="close-dialog icon-button" aria-label="예매 내역 닫기">×</button></div><p class="history-note">이 브라우저에 저장된 예매 내역입니다. 데이터 삭제 시 내역도 삭제됩니다.</p><div id="history-body"></div></dialog>
+</body></html>
